@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅读漫画 - 漫画分享网站</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
+</head>
+<body>
+    <div class="reader-container">
+        <div class="reader-header">
+            <button id="back-to-bookshelf" class="back-button">
+                <i class="fas fa-arrow-left"></i> 返回书柜
+            </button>
+            <h2 id="comic-title">漫画标题</h2>
+            <div class="reader-controls">
+                <button id="fullscreen-button" title="全屏">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button id="settings-button" title="设置">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="reader-content">
+            <div id="loading-indicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>正在加载漫画...</p>
+            </div>
+            
+            <div id="reader-viewer" class="reader-viewer hidden">
+                <!-- 漫画内容将在这里显示 -->
+            </div>
+            
+            <div id="reader-navigation" class="reader-navigation hidden">
+                <button id="prev-page" class="nav-button">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span id="page-info">1 / 1</span>
+                <button id="next-page" class="nav-button">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="reader-settings" class="reader-settings hidden">
+            <div class="settings-panel">
+                <h3>阅读设置</h3>
+                <div class="setting-item">
+                    <label for="zoom-level">缩放级别</label>
+                    <input type="range" id="zoom-level" min="50" max="200" value="100">
+                    <span id="zoom-value">100%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="reading-mode">阅读模式</label>
+                    <select id="reading-mode">
+                        <option value="vertical">垂直滚动</option>
+                        <option value="horizontal">水平翻页</option>
+                        <option value="single">单页模式</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="background-color">背景颜色</label>
+                    <select id="background-color">
+                        <option value="white">白色</option>
+                        <option value="sepia">米色</option>
+                        <option value="dark">深色</option>
+                    </select>
+                </div>
+                <button id="close-settings" class="close-button">关闭</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分享漫画 - 漫画分享网站</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>分享漫画</h1>
+            <p>上传您的漫画到书柜</p>
+        </header>
+        
+        <main>
+            <div id="auth-container" class="auth-container">
+                <div class="auth-form">
+                    <h2>请输入访问密码</h2>
+                    <input type="password" id="password-input" placeholder="输入密码">
+                    <button id="auth-button">验证</button>
+                    <p id="auth-error" class="error-message"></p>
+                </div>
+            </div>
+            
+            <div id="upload-container" class="upload-container hidden">
+                <div class="upload-form">
+                    <h2>上传漫画到书柜 <span id="bookshelf-name"></span></h2>
+                    <div class="file-input-container">
+                        <label for="file-input" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i> 选择文件
+                        </label>
+                        <input type="file" id="file-input" accept=".epub,.zip,.pdf" hidden>
+                        <span id="file-name">未选择文件</span>
+                    </div>
+                    
+                    <div class="upload-info">
+                        <p>支持格式: EPUB, ZIP, PDF</p>
+                        <p>最大文件大小: 500MB</p>
+                    </div>
+                    
+                    <div class="progress-container hidden">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span class="progress-text">0%</span>
+                    </div>
+                    
+                    <button id="upload-button" disabled>上传漫画</button>
+                    <div id="upload-message" class="message"></div>
+                </div>
+                
+                <div class="file-list">
+                    <h3>已上传漫画</h3>
+                    <div id="uploaded-files" class="file-list-container">
+                        <!-- 文件列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 漫画分享网站 | 使用4shared存储服务</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
